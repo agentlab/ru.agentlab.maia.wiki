@@ -1,1 +1,3 @@
-Welcome to the ru.agentlab.maia wiki!
+## MAIA - MultiAgent Industrial Automation
+
+Multi-agent BDI platform with OWL support.
