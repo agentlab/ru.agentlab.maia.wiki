@@ -1,5 +1,6 @@
 * [[Agent]]
   * [[Plan Definition]]
 * Comparsing with another MAS
-  * [[JaCaMo Way]]
-  * [[ASTRA Way]]
+  * [[JaCaMo way]]
+  * [[ASTRA way]]
+  * [[MAIA way]]
