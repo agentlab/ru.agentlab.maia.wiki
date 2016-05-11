@@ -1,0 +1,1 @@
+Container contains Services and Artifacts shared between all agents.
