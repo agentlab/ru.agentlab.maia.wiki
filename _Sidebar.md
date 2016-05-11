@@ -1,3 +1,4 @@
+* [[Home]]
 * [[Agent]]
   * [[Plan Definition]]
 * Comparsing with another MAS
