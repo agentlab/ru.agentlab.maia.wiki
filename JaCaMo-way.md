@@ -1,5 +1,3 @@
-## JaCaMo way
-
 [JaCaMo](http://jacamo.sourceforge.net/) is a combination of:
 * Jason – for programming autonomous agents
 * Cartago – for programming environment artifacts
@@ -20,7 +18,4 @@ msg(us,"Good morning").
 { include("$jacamoJar/templates/common-cartago.asl") }
 { include("$jacamoJar/templates/common-moise.asl") }
 { include("$jacamoJar/templates/org-obedient.asl") }
-```
-
-
-## MAIA way
+`
