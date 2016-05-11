@@ -1,5 +1,3 @@
-## ASTRA way
-
 [ASTRA](http://astralanguage.com/wordpress/) is another Multi-agent framework. It provide agentspeak-like DSL.
 
 ```
