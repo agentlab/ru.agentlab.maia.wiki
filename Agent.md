@@ -15,6 +15,12 @@ According to BDI architecture agent contains:
 
 [[/images/Agent_StateDiagram.png|align=center]]
 
+* `UNKNOWN` - indicate that agent initially created;
+* `DEPLOYED` - indicate that agent deployed into container and have context to resolve dependencies;
+* `ACTIVE` - indicate that agent is started and added into scheduling process;
+* `WAITING` - indicate that agent have no events to react and removed from scheduling process;
+* `TERMINATED` - indicate that agent was stopped;
+
 
 ### Reasoning cycle
 
