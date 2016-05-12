@@ -40,6 +40,8 @@ According to BDI architecture agent contains:
 
 ### Execution cycle
 
+[[/images/Agent_ActivityDiagram.png|align=center]]
+
 1. Check agent state is ACTIVE;
 2. Select some `IMessage` from `IMessageQueue`;
 3. Select some `IEvent` from `IEventQueue`;
