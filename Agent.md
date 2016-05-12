@@ -15,17 +15,38 @@ According to BDI architecture agent contains:
 
 [[/images/Agent_StateDiagram.png|align=center]]
 
-* `UNKNOWN` - indicate that agent initially created; agent move to this state immediately after construction;
-* `DEPLOYED` - indicate that agent deployed into container and have context to resolve dependencies; agent move to this state when invoke `IContainer::set(key, IAgent)`; in this state agent can inject all dependencies of roles;
-* `UNRESOLVED` - indicate that not all role dependencies are resolved, agent need some services to execute;
-* `ACTIVE` - indicate that agent is started and added into scheduling process; agent move to this state when invoke `IAgent::start()`; also this state indicates that all role dependencies are resolved;
-* `WAITING` - indicate that agent have no events to react and removed from scheduling process; agent move to this state when scheduler detect that `IEventQueue::isEmpty()` returns `true`;
-* `TERMINATED` - indicate that agent was stopped; agent move to this state when invoke `IAgent::stop()`; in this state agent will be in the container unless `IContainer::remove(key)` will be invoked;
+* `UNKNOWN` - agent initially created;
+
+   Agent move to this state immediately after construction;
+   
+* `DEPLOYED` - indicate that agent deployed into container; 
+
+   Agent move to this state when invoke `IContainer::set(key, IAgent)`; in this state agent can inject all dependencies of roles;
+   
+* `UNRESOLVED` - not all role dependencies are resolved, agent need some services to execute;
+
+* `ACTIVE` - agent is started and added into scheduling process; 
+
+   Agent move to this state when invoke `IAgent::start()`; also this state indicates that all role dependencies are resolved;
+
+* `WAITING` - agent have no events to react and was removed from scheduling process;
+
+   Agent move to this state when scheduler detect that `IEventQueue::isEmpty()` returns `true`;
+   
+* `TERMINATED` - agent was stopped;
+
+   Agent move to this state when invoke `IAgent::stop()`. In this state agent will be in the container unless `IContainer::remove(key)` will be invoked;
 
 
-### Reasoning cycle
+### Execution cycle
 
-1. Check agent state is ACTIVE
+1. Check agent state is ACTIVE;
+2. Select some `IMessage` from `IMessageQueue`;
+3. Select some `IEvent` from `IEventQueue`;
+4. Find relevant plans;
+5. Find applicable plans;
+6. If any applicable plan exists than execute plan body of the plan;
+7. If 
 
 
 ## Implementation overview
