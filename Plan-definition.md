@@ -1,4 +1,4 @@
-![Agent](https://github.com/agentlab/ru.agentlab.maia/blob/feature/bdi/docs/ru.agentlab.maia.uml/images/Agent.png)
+[[/images/Agent.png|align=center]]
 
 Each plan is defined as java method with annotations `@Trigger`:
 

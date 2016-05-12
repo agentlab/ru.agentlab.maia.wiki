@@ -3,7 +3,7 @@
 * [[Agent]]
   * [[Role Definition]]
   * [[Plan Definition]]
-* Comparsing with another MAS
+* Comparison with another MAS
   * [[JaCaMo way]]
   * [[ASTRA way]]
   * [[MAIA way]]
