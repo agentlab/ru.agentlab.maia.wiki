@@ -19,7 +19,7 @@ According to BDI architecture agent contains:
 
    Agent move to this state immediately after construction;
    
-* `DEPLOYED` - indicate that agent deployed into container; 
+* `DEPLOYED` - agent deployed into container; 
 
    Agent move to this state when invoke `IContainer::set(key, IAgent)`; in this state agent can inject all dependencies of roles;
    
@@ -46,7 +46,7 @@ According to BDI architecture agent contains:
 4. Find relevant plans;
 5. Find applicable plans;
 6. If any applicable plan exists than execute plan body of the plan;
-7. If 
+7. If belief base was changed than start reasoning new facts;
 
 
 ## Implementation overview
