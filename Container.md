@@ -2,7 +2,7 @@ Container contains Services and Artifacts shared between all agents.
 
 A container can have child containers to separate different implementations of the same service.
 
-[[/images/Containers.png|align=center]]
+[[/images/Container.png|align=center]]
 
 We use UML notation with next color scheme: 
 * Gray - containers;
