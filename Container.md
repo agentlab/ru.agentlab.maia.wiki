@@ -2,7 +2,7 @@ Container contains Services and Artifacts shared between all agents.
 
 A container can have child containers to separate different implementations of the same service.
 
-[[/images/Container.png|align=center]]
+[[/images/Container_CompositeDiagram.png|align=center]]
 
 We use UML notation with next color scheme: 
 * Gray - containers;
@@ -16,7 +16,7 @@ When agent is deployed into the container then all it's dependencies are resolve
 
 Every container have special service implementing `ru.agentlab.maia.IInjector` interface to resolve dependencies.
 
-[[/images/Injector.png|align=center]]
+[[/images/Injector_ClassDiagram.png|align=center]]
 
 Every field annotated with `@javax.inject.Inject` will be resolved by it's type. 
 Also you can use `@javax.inject.Named` annotation to find service by String key. It is suitable if you need to have several services with the same type into container.

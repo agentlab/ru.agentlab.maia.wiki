@@ -4,3 +4,5 @@ Agent acording to BDI architecture contains:
 * Plan Base
 * Message Queue
 * Event Queue
+
+[[/images/Agent_CompositeDiagram.png|align=center]]

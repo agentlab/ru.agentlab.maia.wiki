@@ -1,4 +1,4 @@
-[[/images/Agent.png|align=center]]
+[[/images/Role_ClassDiagram.png|align=center]]
 
 Each plan is defined as java method with annotations `@Trigger`:
 
