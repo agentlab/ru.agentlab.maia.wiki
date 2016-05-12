@@ -16,5 +16,7 @@ When agent is deployed into the container then all it's dependencies are resolve
 
 Every container have special service implementing `ru.agentlab.maia.IInjector` interface to resolve dependencies.
 
+[[/images/Injector.png|align=center]]
+
 Every field annotated with `@javax.inject.Inject` will be resolved by it's type. 
 Also you can use `@javax.inject.Named` annotation to find service by String key. It is suitable if you need to have several services with the same type into container.
