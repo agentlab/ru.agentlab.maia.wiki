@@ -1,13 +1,15 @@
 MAIA uses annotations to mark Role methods:
+* `@PostConstruct`
+* `@PreDestroy`
 * Role lifecycle events:
-  * `@OnRoleAdded` - execute after agent role added into agent;
-  * `@OnRoleRemoved` - execute before agent role removed from agent;
+  * `@OnRoleAdded(value)` - execute after agent role added into agent;
+  * `@OnRoleRemoved(value)` - execute before agent role removed from agent;
 * Belief lifecycle events:
   * `@OnBeliefClassDefinitionAdded(value)`
   * `@OnBeliefClassDefinitionRemoved(value)`
   * `@OnBeliefIndividualDefinitionAdded(value)`
   * `@OnBeliefIndividualDefinitionRemoved(value)`
-  * `@OnBeliefDataPropertyAdded(template)`
+  * `@OnBeliefDataPropertyAdded(template)` - execute after data property added into belief base. Template should be triple, e.g. `?a rdf:type ?c`;
   * `@OnBeliefDataPropertyRemoved(template)`
   * `@OnBeliefObjectPropertyAdded(template)`
   * `@OnBeliefObjectPropertyRemoved(template)`
