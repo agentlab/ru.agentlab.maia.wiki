@@ -1,3 +1,7 @@
+Role incapsulates plans and initial goals and beliefs. MAIA represent role as java class with annotated methods.
+
+## Trigger on events annotations
+
 MAIA uses annotations to mark Role methods:
 * `@PostConstruct`
 * `@PreDestroy`
@@ -23,6 +27,7 @@ MAIA uses annotations to mark Role methods:
   * `@OnMessageAdded`
   * `@OnMessageRemoved`
 
+## Filter on state annotations
 
 Filters:
 * Belief base filters:
