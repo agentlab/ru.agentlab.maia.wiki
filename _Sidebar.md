@@ -2,9 +2,9 @@
 * [[Container]]
 * [[Agent]]
   * [[Role]]
-  * [[Belief  Base]]
-  * [[Goal  Base]]
-  * [[Plan  Base]]
+  * [[Belief Base]]
+  * [[Goal Base]]
+  * [[Plan Base]]
     * [[Plan]]
 * Comparison with another MAS
   * [[JaCaMo way]]
