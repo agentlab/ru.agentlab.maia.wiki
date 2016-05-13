@@ -35,9 +35,11 @@ public class HelloWorld {
 
 ### Stateless 
 
-Role can be stateless when all dependencies are incapsulated in method parameters. In that case this dependencies will be resolved when agent will select that plan for execution.
+Role can be stateless when all dependencies are incapsulated in method parameters. In that case this dependencies will be resolved every time agent select that plan for execution.
 
 [[/images/RoleStateless_ClassDiagram.png|align=center]]
+
+```java
 public class HelloWorld {
 
 	@PostConstruct
@@ -52,6 +54,4 @@ public class HelloWorld {
 		messaging.send(message);
 	}
 }
-```java
-
 ```
