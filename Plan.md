@@ -1,3 +1,5 @@
+[[/images/Plan_ClassDiagram.png|align=center]]
+
 Each plan is defined as java method with annotations `@Trigger`:
 
 	@Trigger(type = AGENT_BELIEF_ADDED, template = "?classified rdf:type ?classifier")
