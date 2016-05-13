@@ -10,6 +10,8 @@ Role can be stateful when some dependencies are stored in class fields. In that 
 
 [[/images/RoleStateful_ClassDiagram.png|align=center]]
 
+Stateful `HelloWorld` role:
+
 ```java
 public class HelloWorld {
 
@@ -38,6 +40,8 @@ public class HelloWorld {
 Role can be stateless when all dependencies are incapsulated in method parameters. In that case this dependencies will be resolved every time agent select that plan for execution.
 
 [[/images/RoleStateless_ClassDiagram.png|align=center]]
+
+Stateless `HelloWorld` role:
 
 ```java
 public class HelloWorld {
