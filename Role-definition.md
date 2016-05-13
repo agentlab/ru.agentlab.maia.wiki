@@ -42,11 +42,13 @@ Role can be stateless when all dependencies are incapsulated in method parameter
 ```java
 public class HelloWorld {
 
+	@Inject
 	@PostConstruct
 	public void setup(IGoalBase goalBase) {
 		goalBase.addGoal("init");
 	}
 
+	@Inject
 	@Trigger(type = AGENT_GOAL_ADDED, template = "init")
 	public void onSomeClassified(IMessageDeliveryService messaging) {
 		IMessage message = new AclMessage();
