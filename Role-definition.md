@@ -1,50 +1,57 @@
 Role incapsulates plans and initial goals and beliefs. MAIA represent role as java class with annotated methods.
 
-## Trigger on events annotations
+## Architecture overview
 
-MAIA uses annotations to mark Role methods:
-* `@PostConstruct`
-* `@PreDestroy`
-* Role lifecycle events:
-  * `@OnRoleAdded(value)` - execute after agent role added into agent;
-  * `@OnRoleRemoved(value)` - execute before agent role removed from agent;
-* Belief lifecycle events:
-  * `@OnBeliefClassDefinitionAdded(value)`
-  * `@OnBeliefClassDefinitionRemoved(value)`
-  * `@OnBeliefIndividualDefinitionAdded(value)`
-  * `@OnBeliefIndividualDefinitionRemoved(value)`
-  * `@OnBeliefDataPropertyAdded(template)` - execute after data property added into belief base. Template should be triple, e.g. `?a rdf:type ?c`;
-  * `@OnBeliefDataPropertyRemoved(template)`
-  * `@OnBeliefObjectPropertyAdded(template)`
-  * `@OnBeliefObjectPropertyRemoved(template)`
-  * `@Prefix(name, namespace)` - indicate namespace mapping used in annotation
-* Goal lifecycle events:
-  * `@OnGoalAdded(value)`
-  * `@OnGoalRemoved(value)`
-  * `@OnGoalFinished(value)`
-  * `@OnGoalFailed(value)`
-* Message lifecycle events:
-  * `@OnMessageAdded`
-  * `@OnMessageRemoved`
+[[/images/Role_CompositeDiagram.png|align=center]]
 
-## Filter on state annotations
+### Stateful 
 
-Filters:
-* Belief base filters:
-  * `@IfBeliefHaveClassDefinition(value)`
-  * `@IfBeliefHaveNoClassDefinition(value)`
-  * `@IfBeliefHaveIndividualDefinition(value)`
-  * `@IfBeliefHaveNoIndividualDefinition(value)`
-  * `@IfBeliefHaveDataProperty(template)`
-  * `@IfBeliefHaveNoDataProperty(template)`
-  * `@IfBeliefHaveObjectProperty(template)`
-  * `@IfBeliefHaveNoObjectProperty(template)`
-* Belief base filters:
-  * `@IfGoalHaveDataProperty(value)`
-  * `@IfGoalHaveNoDataProperty(value)`
-  * `@IfGoalHaveObjectProperty(value)`
-  * `@IfGoalHaveNoObjectProperty(value)`
-* Message filters:
-  * `@IfMessageHavePerformative(value)`
-  * `@IfMessageHaveOntology(value)`
-  * `@IfMessageHaveContent(template)`
+Role can be stateful when some dependencies are stored in class fields. In that case this dependencies will be resolved only once when agent will be started.
+
+[[/images/RoleStateful_ClassDiagram.png|align=center]]
+
+```java
+public class HelloWorld {
+
+	@Inject
+	IMessageDeliveryService messaging;
+
+	@Inject
+	IGoalBase goalBase;
+
+	@PostConstruct
+	public void setup() {
+		goalBase.addGoal("init");
+	}
+
+	@Trigger(type = AGENT_GOAL_ADDED, template = "init")
+	public void onSomeClassified() {
+		IMessage message = new AclMessage();
+		message.setContent("Hello World");
+		messaging.send(message);
+	}
+}
+```
+
+### Stateless 
+
+Role can be stateless when all dependencies are incapsulated in method parameters. In that case this dependencies will be resolved when agent will select that plan for execution.
+
+[[/images/RoleStateless_ClassDiagram.png|align=center]]
+public class HelloWorld {
+
+	@PostConstruct
+	public void setup(IGoalBase goalBase) {
+		goalBase.addGoal("init");
+	}
+
+	@Trigger(type = AGENT_GOAL_ADDED, template = "init")
+	public void onSomeClassified(IMessageDeliveryService messaging) {
+		IMessage message = new AclMessage();
+		message.setContent("Hello World");
+		messaging.send(message);
+	}
+}
+```java
+
+```
