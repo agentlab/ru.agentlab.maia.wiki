@@ -46,3 +46,5 @@ According to BDI architecture agent contains:
 6. If any applicable plan exists than execute plan body of the plan;
 7. If belief base was changed than start reasoning new facts;
 
+[[/images/Agent_ClassDiagram.png|align=center]]
+
