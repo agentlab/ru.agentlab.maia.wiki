@@ -17,7 +17,7 @@ When agent is deployed into the container then all it's dependencies are resolve
 
 ## Implementation overview
 
-[[/images/Injector_ClassDiagram.png|align=center]]
+[[/images/Container_ClassDiagram.png|align=center]]
 
 ### Dependency Injection
 
