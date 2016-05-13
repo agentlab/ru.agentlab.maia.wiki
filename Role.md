@@ -1,10 +1,8 @@
 Role incapsulates plans and initial goals and beliefs. MAIA represent role as java class with annotated methods.
 
-## Architecture overview
-
 [[/images/Role_CompositeDiagram.png|align=center]]
 
-### Stateful 
+## Stateful role
 
 Role can be stateful when some dependencies are stored in class fields. In that case this dependencies will be resolved only once when agent will be started.
 
@@ -35,7 +33,7 @@ public class HelloWorld {
 }
 ```
 
-### Stateless 
+## Stateless role
 
 Role can be stateless when all dependencies are incapsulated in method parameters. In that case this dependencies will be resolved every time agent select that plan for execution.
 

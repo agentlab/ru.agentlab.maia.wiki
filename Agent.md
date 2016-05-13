@@ -1,7 +1,3 @@
-TODO
-
-## Architecture overview
-
 According to BDI architecture agent contains:
 * Belief Base
 * Goal Base
@@ -11,7 +7,7 @@ According to BDI architecture agent contains:
 
 [[/images/Agent_CompositeDiagram.png|align=center]]
 
-### Agent states
+## Agent states
 
 [[/images/Agent_StateDiagram.png|align=center]]
 
@@ -38,7 +34,7 @@ According to BDI architecture agent contains:
    Agent move to this state when invoke `IAgent::stop()`. In this state agent will be in the container unless `IContainer::remove(key)` will be invoked;
 
 
-### Execution cycle
+## Execution cycle
 
 [[/images/Agent_ActivityDiagram.png|align=center]]
 
@@ -49,7 +45,4 @@ According to BDI architecture agent contains:
 5. Find applicable plans;
 6. If any applicable plan exists than execute plan body of the plan;
 7. If belief base was changed than start reasoning new facts;
-
-
-## Implementation overview
 

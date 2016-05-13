@@ -12,9 +12,7 @@ Each plan is defined as java method with annotations `@Trigger`:
 
 Each `@Filter` annotation define internal state of agent to be checked to execute plan.
 
-## Implementation overview
-
-### Trigger on events annotations
+## Trigger on events annotations
 
 MAIA uses annotations to mark Role methods:
 * `@PostConstruct`
@@ -41,7 +39,7 @@ MAIA uses annotations to mark Role methods:
   * `@OnMessageAdded`
   * `@OnMessageRemoved`
 
-### Filter on state annotations
+## Filter on state annotations
 
 Filters:
 * Belief base filters:

@@ -1,8 +1,8 @@
 * [[Home]]
 * [[Container]]
 * [[Agent]]
-  * [[Role Definition]]
-  * [[Plan Definition]]
+  * [[Role]]
+  * [[Plan]]
 * Comparison with another MAS
   * [[JaCaMo way]]
   * [[ASTRA way]]
