@@ -62,10 +62,12 @@ All message-aware annotations have parameters:
   
 Examples:
 
+```java
 	@MessageAdded(performative = "INFORM", protocol = "FIPA-SUBSCRIPTION")
 	public void onInform(IMessage message) {
 		// ...
 	}
+```
 
 ## Filter on state annotations
 
