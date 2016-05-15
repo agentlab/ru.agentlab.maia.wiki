@@ -90,13 +90,13 @@ Filters:
 ### Examples
 
 ```java
+@Prefix(name = "rdf", namespace = "http://www.w3.org/1999/02/22-rdf-syntax-ns")
 @BeliefAdded(subject = "?classified", predicate = "rdf:type", object = "?classifier")
+@HaveBelief(subject = "?classifier", predicate = "?b", object = "?c")
 public void onSomeClassified() {
 	// ...
 }
-```
 
-```java
 @RoleAdded(HelloWorld.class)
 public void onRoleAdded() {
 	// ...
@@ -106,9 +106,7 @@ public void onRoleAdded() {
 public void onRoleResolved() {
 	// ...
 }
-```
 
-```java
 @MessageAdded(performative = "INFORM", protocol = "FIPA-SUBSCRIPTION")
 public void onInform(IMessage message) {
 	// ...
