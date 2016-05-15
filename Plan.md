@@ -1,9 +1,10 @@
 [[/images/Plan_ClassDiagram.png|align=center]]
 
-Each plan is defined as java method with annotations `@Trigger`:
+Each plan is defined as java method with annotations `@ru.agentlab.maia.annotation.Plan`:
 
-	@Trigger(type = AGENT_BELIEF_ADDED, template = "?classified rdf:type ?classifier")
-	@Filter(type = AGENT_HAVE_BELIEF, template = "?classifier ?b ?c")
+	@Plan(BELIEF_ADDED)
+	@EventBelief("?classified rdf:type ?classifier")
+	@FilterBelief("?classifier ?b ?c")
 	public void setup() {
 		IMessage message = new Message();
 		message.setProtocol(PROTOCOL_NAME);
@@ -16,49 +17,70 @@ Each `@Filter` annotation define internal state of agent to be checked to execut
 
 ## Trigger on events annotations
 
-MAIA uses annotations to mark Role methods:
+MAIA uses annotations to mark Role methods from `javax.annotation` package:
 * `@PostConstruct`
 * `@PreDestroy`
-* Role lifecycle events:
-  * `@OnRoleAdded(value)` - execute after agent role added into agent;
-  * `@OnRoleRemoved(value)` - execute before agent role removed from agent;
-* Belief lifecycle events:
-  * `@OnBeliefClassDefinitionAdded(value)`
-  * `@OnBeliefClassDefinitionRemoved(value)`
-  * `@OnBeliefIndividualDefinitionAdded(value)`
-  * `@OnBeliefIndividualDefinitionRemoved(value)`
-  * `@OnBeliefDataPropertyAdded(template)` - execute after data property added into belief base. Template should be triple, e.g. `?a rdf:type ?c`;
-  * `@OnBeliefDataPropertyRemoved(template)`
-  * `@OnBeliefObjectPropertyAdded(template)`
-  * `@OnBeliefObjectPropertyRemoved(template)`
-  * `@Prefix(name, namespace)` - indicate namespace mapping used in annotation
-* Goal lifecycle events:
-  * `@OnGoalAdded(value)`
-  * `@OnGoalRemoved(value)`
-  * `@OnGoalFinished(value)`
-  * `@OnGoalFailed(value)`
-* Message lifecycle events:
-  * `@OnMessageAdded`
-  * `@OnMessageRemoved`
+* Belief lifecycle events from `ru.agentlab.maia.annotation` package:
+  * `@BeliefAdded`
+  * `@BeliefRemoved`
+* Goal lifecycle events from `ru.agentlab.maia.annotation` package:
+  * `@GoalAdded`
+  * `@GoalRemoved`
+  * `@GoalFinished`
+  * `@GoalFailed`
+
+### Role Base event annotations
+
+Role lifecycle events from `ru.agentlab.maia.annotation` package:
+  * `@RoleAdded` - execute after agent role added into agent;
+  * `@RoleRemoved` - execute before agent role removed from agent;
+  * `@RoleResolved` - execute before agent role was resolved;
+  * `@RoleUnresolved` - execute when agent role can not be resolved;
+ 
+### Message Queue event annotations
+
+To mark method execute on events from `ru.agentlab.maia.annotation` package:
+  * `@MessageAdded`
+  * `@MessageRemoved`
+  * `@MessageUnhandled`
+  
+All message-aware annotations have parameters:
+
+  * `performative` default "";
+  * `protocol` default "";
+  * `sender` default "";
+  * `replyTo` default "";
+  * `content` default "";
+  * `replyWith` default "";
+  * `inReplyTo` default "";
+  * `encoding` default "";
+  * `language` default "";
+  * `ontology` default "";
+  * `replyByInMillisec` default -1;
+  * `conversationId` default "";
+  * `postTimeStamp` default -1;
+  
+Examples:
+
+	@MessageAdded(performative = "INFORM", protocol = "FIPA-SUBSCRIPTION")
+	public void onInform(IMessage message) {
+		// ...
+	}
 
 ## Filter on state annotations
 
 Filters:
-* Belief base filters:
-  * `@IfBeliefHaveClassDefinition(value)`
-  * `@IfBeliefHaveNoClassDefinition(value)`
-  * `@IfBeliefHaveIndividualDefinition(value)`
-  * `@IfBeliefHaveNoIndividualDefinition(value)`
-  * `@IfBeliefHaveDataProperty(template)`
-  * `@IfBeliefHaveNoDataProperty(template)`
-  * `@IfBeliefHaveObjectProperty(template)`
-  * `@IfBeliefHaveNoObjectProperty(template)`
-* Belief base filters:
-  * `@IfGoalHaveDataProperty(value)`
-  * `@IfGoalHaveNoDataProperty(value)`
-  * `@IfGoalHaveObjectProperty(value)`
-  * `@IfGoalHaveNoObjectProperty(value)`
-* Message filters:
-  * `@IfMessageHavePerformative(value)`
-  * `@IfMessageHaveOntology(value)`
-  * `@IfMessageHaveContent(template)`
+* Belief base filters from `ru.agentlab.maia.annotation` package:
+  * `@HaveBelief`
+  * `@HaveNoBelief`
+* Belief base filters from `ru.agentlab.maia.annotation` package:
+  * `@HaveGoal`
+  * `@HaveNoGoal`
+* Message filters from `ru.agentlab.maia.annotation` package:
+  * `@HaveRole`
+  * `@HaveNoRole`
+  
+  ## Other annotations
+  
+  
+  * `@Prefix(name, namespace)` - indicate namespace mapping used in annotation
