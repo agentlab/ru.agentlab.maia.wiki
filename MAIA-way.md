@@ -14,7 +14,7 @@ public class HelloWorld {
 		goalBase.addGoal("init");
 	}
 
-	@Trigger(type = AGENT_GOAL_ADDED, template = "init")
+	@GoalAdded("init")
 	public void onSomeClassified() {
 		IMessage message = new AclMessage();
 		message.setContent("Hello World");
