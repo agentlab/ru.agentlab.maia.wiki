@@ -20,16 +20,22 @@ Each `@Filter` annotation define internal state of agent to be checked to execut
 MAIA uses annotations to mark Role methods from `javax.annotation` package:
 * `@PostConstruct`
 * `@PreDestroy`
-* Belief lifecycle events from `ru.agentlab.maia.annotation` package:
+
+##### Belief Base event annotations
+
+Belief lifecycle events from `ru.agentlab.maia.annotation` package:
   * `@BeliefAdded`
   * `@BeliefRemoved`
-* Goal lifecycle events from `ru.agentlab.maia.annotation` package:
+
+##### Goal Base event annotations
+
+Goal lifecycle events from `ru.agentlab.maia.annotation` package:
   * `@GoalAdded`
   * `@GoalRemoved`
   * `@GoalFinished`
   * `@GoalFailed`
 
-### Role Base event annotations
+##### Role Base event annotations
 
 Role lifecycle events from `ru.agentlab.maia.annotation` package:
   * `@RoleAdded` - execute after agent role added into agent;
@@ -37,7 +43,7 @@ Role lifecycle events from `ru.agentlab.maia.annotation` package:
   * `@RoleResolved` - execute before agent role was resolved;
   * `@RoleUnresolved` - execute when agent role can not be resolved;
  
-### Message Queue event annotations
+##### Message Queue event annotations
 
 To mark method execute on events from `ru.agentlab.maia.annotation` package:
   * `@MessageAdded`
@@ -82,7 +88,7 @@ Filters:
   * `@HaveRole`
   * `@HaveNoRole`
   
-  ## Other annotations
-  
-  
-  * `@Prefix(name, namespace)` - indicate namespace mapping used in annotation
+## Other annotations
+
+
+* `@Prefix(name, namespace)` - indicate namespace mapping used in annotation
