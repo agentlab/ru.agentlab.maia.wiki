@@ -26,6 +26,21 @@ MAIA uses annotations to mark Role methods from `javax.annotation` package:
 Belief lifecycle events from `ru.agentlab.maia.annotation` package:
   * `@BeliefAdded`
   * `@BeliefRemoved`
+  
+All belief-aware annotations have parameters:
+
+  * `subject` - template string, if start with `?` then used as variable;
+  * `predicate` - template string, if start with `?` then used as variable;
+  * `object` - template string, if start with `?` then used as variable;
+  
+Examples:
+
+```java
+@BeliefAdded(subject = "?classified", predicate = "rdf:type", object = "?classifier")
+public void onSomeClassified() {
+	// ...
+}
+```
 
 ##### Goal Base event annotations
 
@@ -34,18 +49,44 @@ Goal lifecycle events from `ru.agentlab.maia.annotation` package:
   * `@GoalRemoved`
   * `@GoalFinished`
   * `@GoalFailed`
+  
+All goal-aware annotations have parameters:
 
+  * `subject`
+  * `predicate`
+  * `object`
+  
 ##### Role Base event annotations
 
 Role lifecycle events from `ru.agentlab.maia.annotation` package:
+
   * `@RoleAdded` - execute after agent role added into agent;
   * `@RoleRemoved` - execute before agent role removed from agent;
   * `@RoleResolved` - execute before agent role was resolved;
   * `@RoleUnresolved` - execute when agent role can not be resolved;
+  
+All role-aware annotations have parameters:
+
+  * `value` - class representing agent role;
+  
+Examples:
+
+```java
+@RoleAdded(HelloWorld.class)
+public void onRoleAdded() {
+	// ...
+}
+
+@RoleResolved(HelloWorld.class)
+public void onRoleResolved() {
+	// ...
+}
+```
  
 ##### Message Queue event annotations
 
 To mark method execute on events from `ru.agentlab.maia.annotation` package:
+
   * `@MessageAdded`
   * `@MessageRemoved`
   * `@MessageUnhandled`
@@ -69,10 +110,15 @@ All message-aware annotations have parameters:
 Examples:
 
 ```java
-	@MessageAdded(performative = "INFORM", protocol = "FIPA-SUBSCRIPTION")
-	public void onInform(IMessage message) {
-		// ...
-	}
+@MessageAdded(performative = "INFORM", protocol = "FIPA-SUBSCRIPTION")
+public void onInform(IMessage message) {
+	// ...
+}
+
+@MessageAdded(performative = "REFUSE", protocol = "FIPA-SUBSCRIPTION")
+public void onRefuse(IMessage message) {
+	// ...
+}
 ```
 
 ## Filter on state annotations
