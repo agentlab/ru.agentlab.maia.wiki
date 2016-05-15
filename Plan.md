@@ -1,20 +1,5 @@
 [[/images/Plan_ClassDiagram.png|align=center]]
 
-Each plan is defined as java method with annotations `@ru.agentlab.maia.annotation.Plan`:
-
-	@Plan(BELIEF_ADDED)
-	@EventBelief("?classified rdf:type ?classifier")
-	@FilterBelief("?classifier ?b ?c")
-	public void setup() {
-		IMessage message = new Message();
-		message.setProtocol(PROTOCOL_NAME);
-		message.setConversationId(conversationId);
-		message.setPerformative(SUBSCRIBE);
-		messaging.send(message);
-	}
-
-Each `@Filter` annotation define internal state of agent to be checked to execute plan.
-
 ## Trigger on events annotations
 
 MAIA uses annotations to mark Role methods from `javax.annotation` package:
@@ -33,15 +18,6 @@ All belief-aware annotations have parameters:
   * `predicate` - template string, if start with `?` then used as variable;
   * `object` - template string, if start with `?` then used as variable;
   
-Examples:
-
-```java
-@BeliefAdded(subject = "?classified", predicate = "rdf:type", object = "?classifier")
-public void onSomeClassified() {
-	// ...
-}
-```
-
 ##### Goal Base event annotations
 
 Goal lifecycle events from `ru.agentlab.maia.annotation` package:
@@ -69,20 +45,6 @@ All role-aware annotations have parameters:
 
   * `value` - class representing agent role;
   
-Examples:
-
-```java
-@RoleAdded(HelloWorld.class)
-public void onRoleAdded() {
-	// ...
-}
-
-@RoleResolved(HelloWorld.class)
-public void onRoleResolved() {
-	// ...
-}
-```
- 
 ##### Message Queue event annotations
 
 To mark method execute on events from `ru.agentlab.maia.annotation` package:
@@ -106,20 +68,6 @@ All message-aware annotations have parameters:
   * `replyByInMillisec` default -1;
   * `conversationId` default "";
   * `postTimeStamp` default -1;
-  
-Examples:
-
-```java
-@MessageAdded(performative = "INFORM", protocol = "FIPA-SUBSCRIPTION")
-public void onInform(IMessage message) {
-	// ...
-}
-
-@MessageAdded(performative = "REFUSE", protocol = "FIPA-SUBSCRIPTION")
-public void onRefuse(IMessage message) {
-	// ...
-}
-```
 
 ## Filter on state annotations
 
@@ -138,3 +86,36 @@ Filters:
 
 
 * `@Prefix(name, namespace)` - indicate namespace mapping used in annotation
+  
+### Examples
+
+```java
+@BeliefAdded(subject = "?classified", predicate = "rdf:type", object = "?classifier")
+public void onSomeClassified() {
+	// ...
+}
+```
+
+```java
+@RoleAdded(HelloWorld.class)
+public void onRoleAdded() {
+	// ...
+}
+
+@RoleResolved(HelloWorld.class)
+public void onRoleResolved() {
+	// ...
+}
+```
+
+```java
+@MessageAdded(performative = "INFORM", protocol = "FIPA-SUBSCRIPTION")
+public void onInform(IMessage message) {
+	// ...
+}
+
+@MessageAdded(performative = "REFUSE", protocol = "FIPA-SUBSCRIPTION")
+public void onRefuse(IMessage message) {
+	// ...
+}
+```
