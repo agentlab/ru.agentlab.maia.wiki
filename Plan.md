@@ -10,18 +10,20 @@ MAIA uses annotations to mark role methods from `javax.annotation` package:
 
 This annotations indicate methods reacting on `IBeliefBase` of current agent. Belief lifecycle events from `ru.agentlab.maia.annotation` package:
 * `@BeliefAdded` - indicate method that should be invoked after agent added some belief;  
-  * `String value()` - axiom template, should be in form of triplet `subject predicate object` separated by space, if any parameter starts with `?` then is used as variable;
+  * `String value()` - belief template; 
 * `@BeliefRemoved` - indicate method that should be invoked after agent removed some belief;  
-  * `String value()` - axiom template, should be in form of triplet `subject predicate object` separated by space, if any parameter starts with `?` then is used as variable;
+  * `String value()` - belief template;
+
+Belief template should be in form of triplet `subject predicate object` separated by space, if any parameter starts with `?` then is used as variable. If template will be not in form of triplet then `IllegalTemplateException` will be thrown at step of adding role to agent. 
 
 Any variables declared in the template string are accessible by injection with `@Named` annotation:
 
 ```java
 @BeliefAdded("?classifier ?b ?c")
 public void onSomeClassified(
-	@Named("classifier") classifier, 
-	@Named("b") b, 
-	@Named("c") c) {
+	@Named("classifier") String classifier, 
+	@Named("b") String b, 
+	@Named("c") String c) {
 	// ...
 }
 ```
