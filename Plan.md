@@ -3,52 +3,52 @@
 ## Trigger on events annotations
 
 MAIA uses annotations to mark role methods from `javax.annotation` package:
-* `@PostConstruct` - indicate method that should be invoked once after role added to agent;
-* `@PreDestroy` - indicate method that should be invoked before role removed from agent;
+* `@PostConstruct` - invoked once after role added to agent;
+* `@PreDestroy` - invoked before role removed from agent;
 
 ### Belief Base events
 
 This annotations indicate methods reacting on `IBeliefBase` of current agent. Belief lifecycle events from `ru.agentlab.maia.annotation` package:
-* `@BeliefAdded` - indicate method that should be invoked after agent added some belief;
-* `@BeliefRemoved` - indicate method that should be invoked after agent removed some belief;
-  
+* `@BeliefAdded` - invoked after agent added some belief;
+* `@BeliefRemoved` - invoked after agent removed some belief;
+
 Annotation parameters:
-* `value` - belief template as triplet string. Should be in form of triplet `subject predicate object` separated by space. If any parameter starts with `?` then is used as variable. If template will be not in form of triplet then `IllegalTemplateException` will be thrown at step of adding role to agent. 
+* `value` - belief template as triplet string. Should be in form of triplet `subject predicate object` separated by space. If any parameter starts with `?` then is used as variable. If template will be not in form of triplet then `IllegalTemplateException` will be thrown at step of adding role to agent.
 
 Any variables declared in the template string are accessible by injection with `@Named` annotation:
 
 ```java
 @BeliefAdded("?classifier ?b ?c")
 public void onSomeClassified(
-	@Named("classifier") String classifier, 
-	@Named("b") String b, 
+	@Named("classifier") String classifier,
+	@Named("b") String b,
 	@Named("c") String c) {
 	// ...
 }
 ```
-  
+
 ### Goal Base events
 
-Goal lifecycle events from `ru.agentlab.maia.annotation` package:
-* `@GoalAdded` - indicate method that should be invoked after agent added some goal;
-* `@GoalRemoved` - indicate method that should be invoked after agent removed some goal;
-* `@GoalFinished` - indicate method that should be invoked after agent finished some goal;
-* `@GoalFailed` - indicate method that should be invoked after agent failed some goal;
+Annotations reacting on goal lifecycle events from `ru.agentlab.maia.annotation` package:
+* `@GoalAdded` - invoked after agent added some goal;
+* `@GoalRemoved` - invoked after agent removed some goal;
+* `@GoalFinished` - invoked after agent finished some goal;
+* `@GoalFailed` - invoked after agent failed some goal;
 
 Annotation parameters:
-* `value` - goal template as triplet string. Should be in form of triplet `subject predicate object` separated by space. If any parameter starts with `?` then is used as variable. If template will be not in form of triplet then `IllegalTemplateException` will be thrown at step of adding role to agent. 
+* `value` - goal template as triplet string. Should be in form of triplet `subject predicate object` separated by space. If any parameter starts with `?` then is used as variable. If template will be not in form of triplet then `IllegalTemplateException` will be thrown at step of adding role to agent.
 
 ### Role Base events
 
-Role lifecycle events from `ru.agentlab.maia.annotation` package:
+Annotations reacting on role lifecycle events from `ru.agentlab.maia.annotation` package:
 
-* `@RoleAdded` - execute after agent role added into agent;
-* `@RoleRemoved` - execute before agent role removed from agent;
-* `@RoleResolved` - execute before agent role was resolved;
-* `@RoleUnresolved` - execute when agent role can not be resolved;
+* `@RoleAdded` - execute after agent role added into agent; react on `RoleAddedEvent` event;
+* `@RoleRemoved` - execute before agent role removed from agent; react on `RoleRemovedEvent` event;
+* `@RoleResolved` - execute before agent role was resolved; react on `RoleResolvedEvent` event;
+* `@RoleUnresolved` - execute when agent role can not be resolved; react on `RoleUnresolvedEvent` event;
 
 Annotation parameters:
-* `Class<?> value()`
+* `value` - Class of the agent role.
 
 ```java
 @RoleAdded(HelloWorld.class)
@@ -71,20 +71,20 @@ To mark method execute on events from `ru.agentlab.maia.annotation` package:
 * `@MessageUnhandled`
 
 Annotation parameters:
-  * `String performative() default ""`;
-  * `String protocol() default ""`;
-  * `String sender() default ""`;
-  * `String replyTo() default ""`;
-  * `String content() default ""`;
-  * `String replyWith() default ""`;
-  * `String inReplyTo() default ""`;
-  * `String encoding() default ""`;
-  * `String language() default ""`;
-  * `String ontology() default ""`;
-  * `long replyByInMillisec() default -1`;
-  * `String conversationId() default ""`;
-  * `long postTimeStamp() default -1`;
-  
+* `String performative() default ""`;
+* `String protocol() default ""`;
+* `String sender() default ""`;
+* `String replyTo() default ""`;
+* `String content() default ""`;
+* `String replyWith() default ""`;
+* `String inReplyTo() default ""`;
+* `String encoding() default ""`;
+* `String language() default ""`;
+* `String ontology() default ""`;
+* `long replyByInMillisec() default -1`;
+* `String conversationId() default ""`;
+* `long postTimeStamp() default -1`;
+
 ```java
 @MessageAdded(performative = "INFORM", protocol = "FIPA-SUBSCRIPTION")
 public void onInform(IMessage message) {
@@ -101,20 +101,20 @@ public void onRefuse(IMessage message) {
 
 Filters:
 * Belief base filters from `ru.agentlab.maia.annotation` package:
-  * `@HaveBelief`
-  * `@HaveNoBelief`
+* `@HaveBelief`
+* `@HaveNoBelief`
 * Belief base filters from `ru.agentlab.maia.annotation` package:
-  * `@HaveGoal`
-  * `@HaveNoGoal`
+* `@HaveGoal`
+* `@HaveNoGoal`
 * Message filters from `ru.agentlab.maia.annotation` package:
-  * `@HaveRole`
-  * `@HaveNoRole`
-  
+* `@HaveRole`
+* `@HaveNoRole`
+
 ## Other annotations
 
 
 * `@Prefix(name, namespace)` - indicate namespace mapping used in annotation
-  
+
 ### Examples
 
 ```java
