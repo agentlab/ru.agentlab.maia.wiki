@@ -9,65 +9,82 @@ MAIA uses annotations to mark Role methods from `javax.annotation` package:
 ##### Belief Base event annotations
 
 Belief lifecycle events from `ru.agentlab.maia.annotation` package:
-  * `@BeliefAdded`
-  * `@BeliefRemoved`
-  
-All belief-aware annotations have parameters:
-
-  * `subject` - template string, if start with `?` then used as variable;
-  * `predicate` - template string, if start with `?` then used as variable;
-  * `object` - template string, if start with `?` then used as variable;
+* `@BeliefAdded`
+  * `String value()` - template string, if start with `?` then used as variable;
+* `@BeliefRemoved`
+  * `String value()` - template string, if start with `?` then used as variable;
   
 ##### Goal Base event annotations
 
 Goal lifecycle events from `ru.agentlab.maia.annotation` package:
-  * `@GoalAdded`
-  * `@GoalRemoved`
-  * `@GoalFinished`
-  * `@GoalFailed`
-  
-All goal-aware annotations have parameters:
+* `@GoalAdded`
+  * `String value()` - template string, if start with `?` then used as variable;
+* `@GoalRemoved`
+  * `String value()` - template string, if start with `?` then used as variable;
+* `@GoalFinished`
+  * `String value()` - template string, if start with `?` then used as variable;
+* `@GoalFailed`
+  * `String value()` - template string, if start with `?` then used as variable;
 
-  * `subject`
-  * `predicate`
-  * `object`
-  
 ##### Role Base event annotations
 
 Role lifecycle events from `ru.agentlab.maia.annotation` package:
 
-  * `@RoleAdded` - execute after agent role added into agent;
-  * `@RoleRemoved` - execute before agent role removed from agent;
-  * `@RoleResolved` - execute before agent role was resolved;
-  * `@RoleUnresolved` - execute when agent role can not be resolved;
-  
-All role-aware annotations have parameters:
+* `@RoleAdded` - execute after agent role added into agent;
+  * `Class<?> value()`
+* `@RoleRemoved` - execute before agent role removed from agent;
+  * `Class<?> value()`
+* `@RoleResolved` - execute before agent role was resolved;
+  * `Class<?> value()`
+* `@RoleUnresolved` - execute when agent role can not be resolved;
+  * `Class<?> value()`
 
-  * `value` - class representing agent role;
-  
 ##### Message Queue event annotations
 
 To mark method execute on events from `ru.agentlab.maia.annotation` package:
 
-  * `@MessageAdded`
-  * `@MessageRemoved`
-  * `@MessageUnhandled`
-  
-All message-aware annotations have parameters:
-
-  * `performative` default "";
-  * `protocol` default "";
-  * `sender` default "";
-  * `replyTo` default "";
-  * `content` default "";
-  * `replyWith` default "";
-  * `inReplyTo` default "";
-  * `encoding` default "";
-  * `language` default "";
-  * `ontology` default "";
-  * `replyByInMillisec` default -1;
-  * `conversationId` default "";
-  * `postTimeStamp` default -1;
+* `@MessageAdded`
+  * `String performative() default ""`;
+  * `String protocol() default ""`;
+  * `String sender() default ""`;
+  * `String replyTo() default ""`;
+  * `String content() default ""`;
+  * `String replyWith() default ""`;
+  * `String inReplyTo() default ""`;
+  * `String encoding() default ""`;
+  * `String language() default ""`;
+  * `String ontology() default ""`;
+  * `long replyByInMillisec() default -1`;
+  * `String conversationId() default ""`;
+  * `long postTimeStamp() default -1`;
+* `@MessageRemoved`
+  * `String performative() default ""`;
+  * `String protocol() default ""`;
+  * `String sender() default ""`;
+  * `String replyTo() default ""`;
+  * `String content() default ""`;
+  * `String replyWith() default ""`;
+  * `String inReplyTo() default ""`;
+  * `String encoding() default ""`;
+  * `String language() default ""`;
+  * `String ontology() default ""`;
+  * `long replyByInMillisec() default -1`;
+  * `String conversationId() default ""`;
+  * `long postTimeStamp() default -1`;
+* `@MessageUnhandled`
+  * `String performative() default ""`;
+  * `String protocol() default ""`;
+  * `String sender() default ""`;
+  * `String replyTo() default ""`;
+  * `String content() default ""`;
+  * `String replyWith() default ""`;
+  * `String inReplyTo() default ""`;
+  * `String encoding() default ""`;
+  * `String language() default ""`;
+  * `String ontology() default ""`;
+  * `long replyByInMillisec() default -1`;
+  * `String conversationId() default ""`;
+  * `long postTimeStamp() default -1`;
 
 ## Filter on state annotations
 
@@ -91,8 +108,8 @@ Filters:
 
 ```java
 @Prefix(name = "rdf", namespace = "http://www.w3.org/1999/02/22-rdf-syntax-ns")
-@BeliefAdded(subject = "?classified", predicate = "rdf:type", object = "?classifier")
-@HaveBelief(subject = "?classifier", predicate = "?b", object = "?c")
+@BeliefAdded("?classified rdf:type ?classifier")
+@HaveBelief("?classifier ?b ?c")
 public void onSomeClassified() {
 	// ...
 }
