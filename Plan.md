@@ -101,14 +101,14 @@ public void onRefuse(IMessage message) {
 
 Filters:
 * Belief base filters from `ru.agentlab.maia.annotation` package:
-* __`@HaveBelief`__
-* __`@HaveNoBelief`__
+  * __`@HaveBelief`__
+  * __`@HaveNoBelief`__
 * Belief base filters from `ru.agentlab.maia.annotation` package:
-* __`@HaveGoal`__
-* __`@HaveNoGoal`__
+  * __`@HaveGoal`__
+  * __`@HaveNoGoal`__
 * Message filters from `ru.agentlab.maia.annotation` package:
-* __`@HaveRole`__
-* __`@HaveNoRole`__
+  * __`@HaveRole`__
+  * __`@HaveNoRole`__
 
 ## Other annotations
 
