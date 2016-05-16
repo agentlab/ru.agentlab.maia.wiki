@@ -12,13 +12,13 @@
   * [Message Queue state annotations](./Plan#message-queue-state-annotations)
 * [Other annotations](./Plan#other-annotations)
 
-Plan is a number of actions, some of which may invoke other plans. Plan In MAIA is represented as plain java code encapsulated in method, i.e. 1 plan is 1 method. But reverse is not true. Only annotated methods intended to be used as plans.
+Plan is a number of actions, some of which may invoke other plans. Plan In MAIA is represented as plain java code encapsulated in method, i.e. 1 plan is 1 method. But reverse is not true - only annotated methods intended to be used as plans. It means that you can use some methods to reusing into different plans without creating syntactic plan.
 
 ## Trigger on events annotations
 
 Annotations that marked method to be used as plans we called Trigger on events annotations. They indicate some trigger event when plan supposed to be relevant.
 
-Next table shows what annotation indicate reaction on what events:
+Next table shows what annotations indicate reaction on what events:
 
 <table>
   <thead>

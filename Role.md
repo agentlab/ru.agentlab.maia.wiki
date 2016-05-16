@@ -60,6 +60,18 @@ public class HelloWorld {
 }
 ```
 
+## Dependency Injection 
+
+Regardless of where to inject service (field or method) the agent first try to find services from themselves. There are some services from `ru.agentlab.maia` package available in the role besides services deployed into container:
+* `IAgent` - to manipulate agent lifecycle;
+* `IBeliefBase` - to manipulate agent beliefs;
+* `IGoalBase` - to manipulate agent goals;
+* `IPlanBase` - to manipulate agent plans;
+* `IRoleBase` - to manipulate agent roles;
+* `IMessageQueue` - to manipulate agent messages;
+
+Other services will be injected from the container.
+
 ## Role lifecycle annotations
 
 MAIA uses annotations to mark role methods from `javax.annotation` package:
