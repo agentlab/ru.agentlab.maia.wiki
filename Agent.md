@@ -54,3 +54,24 @@ According to BDI architecture agent contains:
 
 [[/images/Agent_ClassDiagram.png|align=center]]
 
+
+To define agent in MAIA you should create Role definition and add it to 
+
+```java
+IContainer container = ...
+// Create empty dummy agent
+IAgent agent = new Agent();
+// Add roles to agent
+agent.addRole(HelloWorld.class);
+agent.addRole(SomeRole1.class);
+agent.addRole(SomeInitiator.class);
+agent.addRole(SomeResponder.class);
+...
+// All roles will be initiated after putting
+// agent to container.
+agent.deployTo(container);
+// Resolve all dependencies of all roles
+agent.resolveAll();
+// Start execution of agent.
+agent.start();
+```

@@ -34,6 +34,8 @@ msg(us,"Good morning").
 { include("$jacamoJar/templates/org-obedient.asl") }
 ```
 
+Cartago is used to define artifact. Artifact is shared object with methods. To define Artifact you should extend `cartago.Artifact` class and define methods annotated with `@OPERATION`. When artifact will be in CLASSPATH of you application than you can use it in `.asl` via <package_name>.<method_name>.
+
 ### ASTRA way
 
 [ASTRA](http://astralanguage.com/wordpress/) is another Multi-Agent framework. It provides AgentSpeak-like DSL.
@@ -49,6 +51,10 @@ agent Hello {
     }
 }
 ```
+
+ASTRA uses much more Object-Oriented approach than Jason - all actions are encapsulated in modules. Executing some action means to invoke that action in particular module. Rules have same syntax as AgentSpeak but variables have type information. Also ASTRA add some imperative structures to AgentSpeak by introducing `if`, `while` and `foreach` sentences (<http://astralanguage.com/wordpress/docs/loops/>) eliminating declaring synthetic plans to achieve that flow.
+
+ASTRA uses Cartago and EIS environment artifacts.
 
 ### MAIA way
 
@@ -77,17 +83,8 @@ public class HelloWorld {
 }
 ```
 
-To define agent in MAIA you should create Role definition and add it to 
+MAIA uses fully Object-Oriented approach and we assume that it is more convenient for java developers.
 
-```java
-IContainer container = ...
-// Create empty dummy agent
-IAgent agent = new Agent();
-// Add role to agent
-agent.addRole(HelloWorld.class);
-// All roles will be initiated after putting
-// agent to container.
-container.put(agent);
-// Start execution of agent.
-agent.start();
-```
+To define agent you should define a number of agent roles as plain java class with annotated methods and add them to agent. That roles can be reused in different agents.
+
+Artifacts in MAIA is plain java objects deployed in the same (or in some parent) container with agent. As we use java then we can inject required artifacts with Dependency Injection mechanism and have all information about their methods and invoke them directly.
