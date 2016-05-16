@@ -1,11 +1,11 @@
-* [Role lifecycle annotations](.#role-lifecycle-annotations)
-* [Trigger on events annotations](.#trigger-on-events-annotations)
-  * [Belief Base events](.#belief-base-events)
-  * [Goal Base events](.#goal-base-events)
-  * [Role Base events](.#role-base-events)
-  * [Message Queue events](.#message-queue-events)
-* [Filter on state annotations](.#filter-on-state-annotations)
-* [Other annotations](.#other-annotations)
+* [Role lifecycle annotations](./Plan#role-lifecycle-annotations)
+* [Trigger on events annotations](./Plan#trigger-on-events-annotations)
+  * [Belief Base events](./Plan#belief-base-events)
+  * [Goal Base events](./Plan#goal-base-events)
+  * [Role Base events](./Plan#role-base-events)
+  * [Message Queue events](./Plan#message-queue-events)
+* [Filter on state annotations](./Plan#filter-on-state-annotations)
+* [Other annotations](./Plan#other-annotations)
 
 ## Role lifecycle annotations
 
