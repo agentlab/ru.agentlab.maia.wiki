@@ -1,10 +1,15 @@
-* [Role lifecycle annotations](./Plan#role-lifecycle-annotations)
 * [Trigger on events annotations](./Plan#trigger-on-events-annotations)
-  * [Belief Base events](./Plan#belief-base-events)
-  * [Goal Base events](./Plan#goal-base-events)
-  * [Role Base events](./Plan#role-base-events)
-  * [Message Queue events](./Plan#message-queue-events)
+  * [Belief Base events annotations](./Plan#belief-base-events-annotations)
+  * [Goal Base events annotations](./Plan#goal-base-events-annotations)
+  * [Plan Base events annotations](./Plan#plan-base-events-annotations)
+  * [Role Base events annotations](./Plan#role-base-events-annotations)
+  * [Message Queue events annotations](./Plan#message-queue-events-annotations)
 * [Filter on state annotations](./Plan#filter-on-state-annotations)
+  * [Belief Base state annotations](./Plan#belief-base-state-annotations)
+  * [Goal Base state annotations](./Plan#goal-base-state-annotations)
+  * [Plan Base state annotations](./Plan#plan-base-state-annotations)
+  * [Role Base state annotations](./Plan#role-base-state-annotations)
+  * [Message Queue state annotations](./Plan#message-queue-state-annotations)
 * [Other annotations](./Plan#other-annotations)
 
 ## Role lifecycle annotations
@@ -16,7 +21,7 @@ MAIA uses annotations to mark role methods from `javax.annotation` package:
 ## Trigger on events annotations
 
 
-### Belief Base events
+### Belief Base events annotations
 
 This annotations indicate methods reacting on `IBeliefBase` of current agent. Belief lifecycle events from `ru.agentlab.maia.annotation` package:
 * `@BeliefAdded` - invoked after agent added some belief;
@@ -28,16 +33,26 @@ Annotation parameters:
 Any variables declared in the template string are accessible by injection with `@Named` annotation:
 
 ```java
-@BeliefAdded("?classifier ?b ?c")
+@BeliefAdded("?classified http://www.w3.org/1999/02/22-rdf-syntax-ns#type ?classifier")
 public void onSomeClassified(
-	@Named("classifier") String classifier,
-	@Named("b") String b,
-	@Named("c") String c) {
+	@Named("classified") String classifier,
+	@Named("classifier") String c) {
+	// ...
+}
+```
+Or with `@Prefix` annotation:
+
+```java
+@Prefix(name = "rdf", namespace = "http://www.w3.org/1999/02/22-rdf-syntax-ns")
+@BeliefAdded("?classified rdf:type ?classifier")
+public void onSomeClassified(
+	@Named("classified") String classifier,
+	@Named("classifier") String c) {
 	// ...
 }
 ```
 
-### Goal Base events
+### Goal Base events annotations
 
 Annotations reacting on goal lifecycle events from `ru.agentlab.maia.annotation` package:
 * `@GoalAdded` - invoked after agent added some goal;
@@ -48,7 +63,18 @@ Annotations reacting on goal lifecycle events from `ru.agentlab.maia.annotation`
 Annotation parameters:
 * `value` - goal template as triplet string. Should be in form of triplet `subject predicate object` separated by space. If any parameter starts with `?` then is used as variable. If template will be not in form of triplet then `IllegalTemplateException` will be thrown at step of adding role to agent.
 
-### Role Base events
+### Plan Base events annotations
+
+Annotations reacting on plan lifecycle events from `ru.agentlab.maia.annotation` package:
+* `@PlanAdded` - invoked after agent added some plan;
+* `@PlanRemoved` - invoked after agent removed some plan;
+* `@PlanFinished` - invoked after agent finished some plan;
+* `@PlanFailed` - invoked after agent failed some plan;
+
+Annotation parameters:
+* `value`
+
+### Role Base events annotations
 
 Annotations reacting on role lifecycle events from `ru.agentlab.maia.annotation` package:
 
@@ -72,7 +98,7 @@ public void onRoleResolved() {
 }
 ```
 
-### Message Queue events
+### Message Queue events annotations
 
 To mark method execute on events from `ru.agentlab.maia.annotation` package:
 
@@ -193,8 +219,6 @@ Filters:
 Annotation parameters:
 * `name` - Class of the agent role.
 * `namespace` - Class of the agent role.
-
-### Examples
 
 ```java
 @Prefix(name = "rdf", namespace = "http://www.w3.org/1999/02/22-rdf-syntax-ns")
