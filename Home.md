@@ -1,9 +1,12 @@
-Welcome to the ru.agentlab.maia wiki!
+* [Overview](.#overview)
+* [Comparison with another MAS](.#comparison-with-another-MAS)
+  * [JaCaMo way](.#jacamo-way)
+  * [ASTRA way](.#astra-way)
+  * [MAIA way](.#maia-way)
 
-* [Comparison with another MAS](./Home#comparison-with-another-MAS)
-  * [JaCaMo way](./Home#jacamo-way)
-  * [ASTRA way](./Home#astra-way)
-  * [MAIA way](./Home#maia-way)
+## Overview
+
+TODO
 
 ## Comparison with another MAS
 

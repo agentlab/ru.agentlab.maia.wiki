@@ -1,3 +1,4 @@
+* [Overview](./Plan#overview)
 * [Trigger on events annotations](./Plan#trigger-on-events-annotations)
   * [Belief Base events annotations](./Plan#belief-base-events-annotations)
   * [Goal Base events annotations](./Plan#goal-base-events-annotations)
@@ -11,6 +12,8 @@
   * [Role Base state annotations](./Plan#role-base-state-annotations)
   * [Message Queue state annotations](./Plan#message-queue-state-annotations)
 * [Other annotations](./Plan#other-annotations)
+
+## Overview
 
 Plan is a number of actions, some of which may invoke other plans. Plan In MAIA is represented as plain java code encapsulated in method, i.e. 1 plan is 1 method. But reverse is not true - only annotated methods intended to be used as plans. It means that you can use some methods to reusing into different plans without creating syntactic plan.
 

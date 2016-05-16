@@ -1,5 +1,8 @@
+* [Overview](./Container#overview)
 * [Implementation overview](./Container#implementation-overview)
   * [Dependency Injection](./Container#dependency-injection)
+
+## Overview
 
 Container contains Services and Artifacts shared between all agents.
 
