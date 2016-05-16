@@ -87,4 +87,4 @@ MAIA uses fully Object-Oriented approach and we assume that it is more convenien
 
 To define agent you should define a number of agent roles as plain java class with annotated methods and add them to agent. That roles can be reused in different agents.
 
-Artifacts in MAIA is plain java objects deployed in the same (or in some parent) container with agent. As we use java then we can inject required artifacts with Dependency Injection mechanism and have all information about their methods and invoke them directly.
+Artifacts in MAIA is plain java objects deployed in the same (or in some parent) container with agent. As we use java then we can inject required artifacts with [Dependency Injection](https://en.wikipedia.org/wiki/Dependency_injection) mechanism and have all information about their methods and invoke them directly.
