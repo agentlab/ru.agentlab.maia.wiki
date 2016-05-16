@@ -1,3 +1,6 @@
+* [Implementation overview](./Container#implementation-overview)
+  * [Dependency Injection](./Container#dependency-injection)
+
 Container contains Services and Artifacts shared between all agents.
 
 A container can have child containers to separate different implementations of the same service.

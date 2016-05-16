@@ -1,3 +1,6 @@
+* [Agent states](./Agent#agent-states)
+* [Execution cycle](./Agent#execution-cycle)
+
 According to BDI architecture agent contains:
 * Belief Base
 * Goal Base
