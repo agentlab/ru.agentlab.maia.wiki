@@ -12,14 +12,79 @@
   * [Message Queue state annotations](./Plan#message-queue-state-annotations)
 * [Other annotations](./Plan#other-annotations)
 
-## Role lifecycle annotations
-
-MAIA uses annotations to mark role methods from `javax.annotation` package:
-* `@PostConstruct` - invoked once after role added to agent;
-* `@PreDestroy` - invoked before role removed from agent;
+Plan is a number of actions, some of which may invoke other plans. Plan In MAIA is represented as plain java code encapsulated in method, i.e. 1 plan is 1 method. But reverse is not true. Only annotated methods intended to be used as plans.
 
 ## Trigger on events annotations
 
+Annotations that marked method to be used as plans we called Trigger on events annotations. They indicate some trigger event when plan supposed to be relevant.
+
+Next table shows what annotation indicate reaction on what events:
+
+<table>
+  <thead>
+    <tr> 
+      <td><strong>Event Source</strong></td>
+      <td><strong>Event</strong></td>
+      <td><strong>Annotation</strong></td>
+    </tr>
+  </thead>
+  <tr> 
+    <td rowspan="2">Belief Base</td>
+    <td><code>BeliefAddedEvent</code></td>
+    <td><code>@BeliefAdded</code></td>
+  </tr>
+  <tr> 
+    <td><code>BeliefRemovedEvent</code></td>
+    <td><code>@BeliefRemoved</code></td>
+  </tr>
+  <tr> 
+    <td rowspan="4">Goal Base</td>
+    <td><code>GoalAddedEvent</code></td>
+    <td><code>@GoalAdded</code></td>
+  </tr>
+  <tr> 
+    <td><code>GoalRemovedEvent</code></td>
+    <td><code>@GoalRemoved</code></td>
+  </tr>
+  <tr> 
+    <td><code>GoalFinishedEvent</code></td>
+    <td><code>@GoalFinished</code></td>
+  </tr>
+  <tr> 
+    <td><code>GoalFailedEvent</code></td>
+    <td><code>@GoalFailed</code></td>
+  </tr>
+  <tr> 
+    <td rowspan="4">Role Base</td>
+    <td><code>RoleAddedEvent</code></td>
+    <td><code>@RoleAdded</code></td>
+  </tr>
+  <tr> 
+    <td><code>RoleRemovedEvent</code></td>
+    <td><code>@RoleRemoved</code></td>
+  </tr>
+  <tr> 
+    <td><code>RoleResolvedEvent</code></td>
+    <td><code>@RoleResolved</code></td>
+  </tr>
+  <tr> 
+    <td><code>RoleUnresolvedEvent</code></td>
+    <td><code>@RoleUnresolved</code></td>
+  </tr>
+  <tr> 
+    <td rowspan="3">Message Queue</td>
+    <td><code>MessageAddedEvent</code></td>
+    <td><code>@MessageAdded</code></td>
+  </tr>
+  <tr> 
+    <td><code>MessageRemovedEvent</code></td>
+    <td><code>@MessageRemoved</code></td>
+  </tr>
+  <tr> 
+    <td><code>MessageUnhandledEvent</code></td>
+    <td><code>@MessageUnhandled</code></td>
+  </tr>
+</table>
 
 ### Belief Base events annotations
 
@@ -132,72 +197,6 @@ public void onRefuse(IMessage message) {
 	// ...
 }
 ```
-
-<table>
-  <thead>
-    <tr> 
-      <td><strong>Event Source</strong></td>
-      <td><strong>Event</strong></td>
-      <td><strong>Annotation</strong></td>
-    </tr>
-  </thead>
-  <tr> 
-    <td rowspan="2">Belief Base</td>
-    <td><code>BeliefAddedEvent</code></td>
-    <td><code>@BeliefAdded</code></td>
-  </tr>
-  <tr> 
-    <td><code>BeliefRemovedEvent</code></td>
-    <td><code>@BeliefRemoved</code></td>
-  </tr>
-  <tr> 
-    <td rowspan="4">Goal Base</td>
-    <td><code>GoalAddedEvent</code></td>
-    <td><code>@GoalAdded</code></td>
-  </tr>
-  <tr> 
-    <td><code>GoalRemovedEvent</code></td>
-    <td><code>@GoalRemoved</code></td>
-  </tr>
-  <tr> 
-    <td><code>GoalFinishedEvent</code></td>
-    <td><code>@GoalFinished</code></td>
-  </tr>
-  <tr> 
-    <td><code>GoalFailedEvent</code></td>
-    <td><code>@GoalFailed</code></td>
-  </tr>
-  <tr> 
-    <td rowspan="4">Role Base</td>
-    <td><code>RoleAddedEvent</code></td>
-    <td><code>@RoleAdded</code></td>
-  </tr>
-  <tr> 
-    <td><code>RoleRemovedEvent</code></td>
-    <td><code>@RoleRemoved</code></td>
-  </tr>
-  <tr> 
-    <td><code>RoleResolvedEvent</code></td>
-    <td><code>@RoleResolved</code></td>
-  </tr>
-  <tr> 
-    <td><code>RoleUnresolvedEvent</code></td>
-    <td><code>@RoleUnresolved</code></td>
-  </tr>
-  <tr> 
-    <td rowspan="3">Message Queue</td>
-    <td><code>MessageAddedEvent</code></td>
-    <td><code>@MessageAdded</code></td>
-  </tr>
-  <tr> 
-    <td><code>MessageRemovedEvent</code></td>
-    <td><code>@MessageRemoved</code></td>
-  </tr>
-  <tr> 
-    <td><code>MessageUnhandledEvent</code></td>
-    <td><code>@MessageUnhandled</code></td>
-  </tr>
-</table>
 
 ## Filter on state annotations
 

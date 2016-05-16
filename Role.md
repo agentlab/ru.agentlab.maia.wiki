@@ -59,3 +59,9 @@ public class HelloWorld {
 	}
 }
 ```
+
+## Role lifecycle annotations
+
+MAIA uses annotations to mark role methods from `javax.annotation` package:
+* `@PostConstruct` - invoked once after role added to agent;
+* `@PreDestroy` - invoked before role removed from agent;
