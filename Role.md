@@ -59,3 +59,22 @@ public class HelloWorld {
 	}
 }
 ```
+
+<table>
+  <thead>
+    <tr> 
+      <td>Event Source</td>
+      <td>Event</td>
+      <td>Annotation</td>
+    </tr>
+  </thead>
+  <tr> 
+    <td rowspan="2">Belief Base</td>
+    <td>`BeliefAddedEvent`</td>
+    <td>`@BeliefAdded`</td>
+  </tr>
+  <tr> 
+    <td>`BeliefRemovedEvent`</td>
+    <td>`@BeliefRemoved`</td>
+  </tr>
+</table>
