@@ -1,4 +1,4 @@
-[ASTRA](http://astralanguage.com/wordpress/) is another Multi-agent framework. It provide agentspeak-like DSL.
+[ASTRA](http://astralanguage.com/wordpress/) is another Multi-Agent framework. It provides AgentSpeak-like DSL.
 
 ```
 agent Hello {
