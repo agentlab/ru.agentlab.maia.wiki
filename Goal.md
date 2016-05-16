@@ -7,7 +7,7 @@ In MAIA goal is desired OWL belief about some individual. OWL axioms may be one 
 
 If agent desire multiple assertions about come individual you should use so called "defined classes". It is class defined as `owl:Restriction`:
 
-```owl
+```
 :RedThing
   a owl:Class ;
   owl:equivalentClass
@@ -21,7 +21,7 @@ Reasoner can automatically establish whether an individual is a member of a defi
 
 When defined class was asserted in agent belief base we can use it to define a goal as ClassAssertion:
 
-```owl
+```
 :SomeIndividual a :RedThing
 ```
 
