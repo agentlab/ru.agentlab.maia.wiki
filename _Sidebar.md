@@ -4,6 +4,7 @@
   * [[Role]]
   * [[Belief Base]]
   * [[Goal Base]]
+    * [[Goal]]
   * [[Plan Base]]
     * [[Plan]]
 * Comparison with another MAS
