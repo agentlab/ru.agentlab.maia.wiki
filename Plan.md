@@ -110,9 +110,9 @@ public void onRefuse(IMessage message) {
 <table>
   <thead>
     <tr> 
-      <td>Event Source</td>
-      <td>Event</td>
-      <td>Annotation</td>
+      <td><strong>Event Source</strong></td>
+      <td><strong>Event</strong></td>
+      <td><strong>Annotation</strong></td>
     </tr>
   </thead>
   <tr> 
