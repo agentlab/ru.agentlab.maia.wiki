@@ -107,6 +107,72 @@ public void onRefuse(IMessage message) {
 }
 ```
 
+<table>
+  <thead>
+    <tr> 
+      <td>Event Source</td>
+      <td>Event</td>
+      <td>Annotation</td>
+    </tr>
+  </thead>
+  <tr> 
+    <td rowspan="2">Belief Base</td>
+    <td><code>BeliefAddedEvent</code></td>
+    <td><code>@BeliefAdded</code></td>
+  </tr>
+  <tr> 
+    <td><code>BeliefRemovedEvent</code></td>
+    <td><code>@BeliefRemoved</code></td>
+  </tr>
+  <tr> 
+    <td rowspan="4">Goal Base</td>
+    <td><code>GoalAddedEvent</code></td>
+    <td><code>@GoalAdded</code></td>
+  </tr>
+  <tr> 
+    <td><code>GoalRemovedEvent</code></td>
+    <td><code>@GoalRemoved</code></td>
+  </tr>
+  <tr> 
+    <td><code>GoalFinishedEvent</code></td>
+    <td><code>@GoalFinished</code></td>
+  </tr>
+  <tr> 
+    <td><code>GoalFailedEvent</code></td>
+    <td><code>@GoalFailed</code></td>
+  </tr>
+  <tr> 
+    <td rowspan="4">Role Base</td>
+    <td><code>RoleAddedEvent</code></td>
+    <td><code>@RoleAdded</code></td>
+  </tr>
+  <tr> 
+    <td><code>RoleRemovedEvent</code></td>
+    <td><code>@RoleRemoved</code></td>
+  </tr>
+  <tr> 
+    <td><code>RoleResolvedEvent</code></td>
+    <td><code>@RoleResolved</code></td>
+  </tr>
+  <tr> 
+    <td><code>RoleUnresolvedEvent</code></td>
+    <td><code>@RoleUnresolved</code></td>
+  </tr>
+  <tr> 
+    <td rowspan="3">Message Queue</td>
+    <td><code>MessageAddedEvent</code></td>
+    <td><code>@MessageAdded</code></td>
+  </tr>
+  <tr> 
+    <td><code>MessageRemovedEvent</code></td>
+    <td><code>@MessageRemoved</code></td>
+  </tr>
+  <tr> 
+    <td><code>MessageUnhandledEvent</code></td>
+    <td><code>@MessageUnhandled</code></td>
+  </tr>
+</table>
+
 ## Filter on state annotations
 
 Filters:
