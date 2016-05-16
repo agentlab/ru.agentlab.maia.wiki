@@ -1,10 +1,20 @@
-[[/images/Plan_ClassDiagram.png|align=center]]
+* [Role lifecycle annotations](.#role-lifecycle-annotations)
+* [Trigger on events annotations](.#trigger-on-events-annotations)
+  * [Belief Base events](.#belief-base-events)
+  * [Goal Base events](.#goal-base-events)
+  * [Role Base events](.#role-base-events)
+  * [Message Queue events](.#message-queue-events)
+* [Filter on state annotations](.#filter-on-state-annotations)
+* [Other annotations](.#other-annotations)
 
-## Trigger on events annotations
+## Role lifecycle annotations
 
 MAIA uses annotations to mark role methods from `javax.annotation` package:
 * `@PostConstruct` - invoked once after role added to agent;
 * `@PreDestroy` - invoked before role removed from agent;
+
+## Trigger on events annotations
+
 
 ### Belief Base events
 
@@ -127,5 +137,6 @@ Annotation parameters:
 public void onSomeClassified() {
 	// ...
 }
-
 ```
+
+[[/images/Plan_ClassDiagram.png|align=center]]
