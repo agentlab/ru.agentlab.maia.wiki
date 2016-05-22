@@ -1,11 +1,11 @@
 * [Overview](./Converter#overview)
-* [Class Assertion Pattern](./Converter#Class-Assertion-Pattern)
-* [Data Property Assertion Pattern](./Converter#Data-Property-Assertion-Pattern)
-* [Object Property Assertion Pattern](./Converter#Object-Property-Assertion-Pattern)
-* [Literal (Static only) Pattern](./Converter#Literal-Static-only-Pattern)
-* [Literal (Static or Variable) Pattern](./Converter#Literal-Static-or-Variable-Pattern)
-* [DataType Literal (Static only) Pattern](./Converter#DataType-Literal-Static-only-Pattern)
-* [DataType Literal (Static or Variable) Pattern](./Converter#DataType-Literal-Static-or-Variable-Pattern)
+* [Class Assertion Pattern](./Converter#class-assertion-pattern)
+* [Data Property Assertion Pattern](./Converter#data-property-assertion-pattern)
+* [Object Property Assertion Pattern](./Converter#object-property-assertion-pattern)
+* [Literal (Static only) Pattern](./Converter#literal-static-only-pattern)
+* [Literal (Static or Variable) Pattern](./Converter#literal-static-or-variable-pattern)
+* [DataType Literal (Static only) Pattern](./Converter#datatype-literal-static-only-pattern)
+* [DataType Literal (Static or Variable) Pattern](./Converter#datatype-literal-static-or-variable-pattern)
 
 ## Overview
 
