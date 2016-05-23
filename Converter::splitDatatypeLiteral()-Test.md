@@ -3,7 +3,7 @@ Test method `Converter::splitDatatypeLiteral()` which split literal into 3 parts
 * Literal language;
 * Literal datatype;
 
-### Test cases:
+### Test cases
 
 <table border="thin single black collapse">                                                                                                                        
 	<thead>                                                                                                                                                           
