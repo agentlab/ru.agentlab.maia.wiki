@@ -9,5 +9,3 @@
   * [[Role Base]]
     * [[Role]]
 * [[Converter]]
-  * Test cases:
-    * [[Converter::splitDatatypeLiteral() Test]]
